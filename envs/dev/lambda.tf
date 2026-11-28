@@ -84,11 +84,9 @@ resource "aws_iam_role" "iam_for_lambda" {
         Effect = "Allow"
         Action = "sts:AssumeRole"
         Principal = {
-          # edgelambda.amazonaws.com is required for Lambda@Edge
-          # TODO(stage 4b): drop edgelambda once the old Lambda@Edge function is
-          # deleted. Its replicas may still run with this role until CloudFront
-          # finishes deploying the distribution without the trigger.
-          Service = ["lambda.amazonaws.com", "edgelambda.amazonaws.com"]
+          # edgelambda.amazonaws.com was dropped together with the Lambda@Edge
+          # counter (stage 4b): only the regional Function URL Lambda remains.
+          Service = "lambda.amazonaws.com"
         }
       },
     ]
@@ -110,11 +108,10 @@ resource "aws_iam_policy" "iam_policy_for_resume_project" {
           "logs:CreateLogStream",
           "logs:PutLogEvents",
         ]
-        # Lambda@Edge writes logs in the region of the nearest edge location,
-        # so the region is left as a wildcard.
+        # The region was a wildcard while Lambda@Edge logged from edge regions;
+        # now only the counter's own log group is needed.
         Resource = [
-          "arn:${data.aws_partition.current.partition}:logs:*:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/*",
-          "arn:${data.aws_partition.current.partition}:logs:*:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/*:log-stream:*",
+          "${aws_cloudwatch_log_group.this.arn}:*",
         ]
       },
       {
@@ -135,29 +132,6 @@ resource "aws_iam_role_policy_attachment" "attach_iam_policy_to_iam_role" {
   policy_arn = aws_iam_policy.iam_policy_for_resume_project.arn
 }
 
-################################################################################
-# Former Lambda@Edge counter (update_dynamodb_counter_cfle, us-east-1)
-#
-# It ran on EVERY viewer request — every asset, every cache hit — to bump the
-# counter, on python3.8. The increment moved into the Function URL above.
-#
-# Terraform cannot delete it in the same apply that detaches it from
-# CloudFront: Lambda refuses to delete a function until its edge replicas are
-# gone, which takes from minutes to a few hours. So the function is only
-# forgotten here, and scripts/stage4-remove-lambda-edge.sh deletes it (with all
-# versions and per-region log groups) afterwards.
-################################################################################
-
-removed {
-  from = aws_lambda_function.cfle
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = aws_lambda_permission.cfle
-  lifecycle {
-    destroy = false
-  }
-}
+## The former Lambda@Edge counter (update_dynamodb_counter_cfle) was dropped
+## from state in October 2026 and is deleted, with its versions and per-region
+## log groups, by scripts/stage4-remove-lambda-edge.sh.

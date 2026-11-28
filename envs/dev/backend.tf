@@ -11,7 +11,7 @@ terraform {
     encrypt = true
   }
 
-  required_version = ">= 1.10" # use_lockfile; `removed` blocks need >= 1.7
+  required_version = ">= 1.10" # use_lockfile
   required_providers {
     aws = {
       source = "hashicorp/aws"

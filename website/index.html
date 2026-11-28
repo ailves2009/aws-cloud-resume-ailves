@@ -264,7 +264,7 @@
                         <div class="col-lg-6 mb-4">
                             <div class="project-card">
                                 <h4 class="font-os font-size-20">
-                                    <a href="https://github.com/iag2009/aws-cloud-resume-ailves" target="_blank" rel="noopener noreferrer">This site <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/ailves2009/aws-cloud-resume-ailves" target="_blank" rel="noopener noreferrer">This site <i class="fa-brands fa-github"></i></a>
                                 </h4>
                                 <p class="font-ram text-black-50 mb-0">
                                     S3, CloudFront and a Lambda Function URL with DynamoDB, all in Terraform, with OIDC
@@ -275,7 +275,11 @@
                         </div>
                     </div>
 
-                    <h3 class="font-os font-size-20 text-uppercase text-muted mt-2 mb-3">Open source on GitHub</h3>
+                    <h3 class="font-os font-size-20 text-uppercase text-muted mt-2 mb-1">Open source: the "Golden pipeline" series</h3>
+                    <p class="font-ram text-black-50 mb-3">
+                        Each POC explores one platform engineering decision: what to standardise, what to automate,
+                        what to delegate to managed services.
+                    </p>
                     <div class="row">
                         <div class="col-lg-6 mb-4">
                             <div class="project-card">
@@ -285,18 +289,19 @@
                                 <p class="font-ram text-black-50 mb-0">
                                     Architecture proposal and Terraform POC for a SaaS scaling from hundreds of users to
                                     millions: multi-account AWS, EKS with Karpenter (Graviton + Spot, multi-arch),
-                                    Pod Identity and IRSA, RDS → Aurora path, 6-phase roadmap.
+                                    Pod Identity and IRSA, GitOps with ArgoCD, RDS → Aurora path, 6-phase roadmap.
                                 </p>
                             </div>
                         </div>
                         <div class="col-lg-6 mb-4">
                             <div class="project-card">
                                 <h4 class="font-os font-size-20">
-                                    <a href="https://github.com/ailves2009/poc-aws-eks-nginx" target="_blank" rel="noopener noreferrer">EKS from an empty account <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/ailves2009/poc-aws-eks-auto" target="_blank" rel="noopener noreferrer">EKS Auto Mode <i class="fa-brands fa-github"></i></a>
                                 </h4>
                                 <p class="font-ram text-black-50 mb-0">
-                                    Terragrunt-built EKS 1.33 across 3 AZs: IRSA, Cluster Autoscaler, HPA,
-                                    AWS Load Balancer Controller, ACM and Route 53 — end-to-end HTTPS.
+                                    The same platform with AWS running the controllers: built-in Karpenter (Graviton/Spot
+                                    NodePool), ALB via IngressClassParams, Pod Identity, external-dns, HPA — Terragrunt
+                                    in a clean account.
                                 </p>
                             </div>
                         </div>
@@ -314,11 +319,11 @@
                         <div class="col-lg-6 mb-4">
                             <div class="project-card">
                                 <h4 class="font-os font-size-20">
-                                    <a href="https://github.com/iag2009/Azure-Event-Hub-PoC" target="_blank" rel="noopener noreferrer">Azure Event Hubs PoC <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/ailves2009/poc-azure-event-hub" target="_blank" rel="noopener noreferrer">Event ingestion on Azure Event Hubs <i class="fa-brands fa-github"></i></a>
                                 </h4>
                                 <p class="font-ram text-black-50 mb-0">
-                                    Event streaming environment in Terraform with an Azure Pipelines definition and
-                                    Python producers and consumers.
+                                    Orders stream with checkpointed consumer groups, the same stream read by an unchanged
+                                    Kafka client, Entra ID only (no keys anywhere), policy-as-code in CI and an AI plan reviewer.
                                 </p>
                             </div>
                         </div>
@@ -335,14 +340,21 @@
                         </div>
                     </div>
 
-                    <h3 class="font-os font-size-20 text-uppercase text-muted mt-2 mb-3">Writing on Medium</h3>
+                    <h3 class="font-os font-size-20 text-uppercase text-muted mt-2 mb-3">Writing</h3>
                     <ul class="fa-ul font-ram text-black-50 mb-0">
-                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://alexanderilves.medium.com/kubernetes-networks-4967512d9900" target="_blank" rel="noopener noreferrer">Kubernetes networks</a></li>
-                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/aws-tip/terraform-state-in-aws-s3-bucket-76882203f002" target="_blank" rel="noopener noreferrer">Terraform state in an AWS S3 bucket</a></li>
+                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://alexanderilves.medium.com/api-gateway-vs-caddy-security-and-reliability-in-modern-web-application-development-7652847cd43b" target="_blank" rel="noopener noreferrer">API Gateway vs Caddy/Nginx: security and reliability in the age of AI</a> <span class="text-muted">· Nov 2026</span></li>
+                        <li><i class="fa-li fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/pulse/why-strong-engineers-fail-interviews-aleksandr-ilves-sadaf" target="_blank" rel="noopener noreferrer">Why strong engineers fail interviews</a> <span class="text-muted">· Apr 2026</span></li>
+                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/@alexanderilves/cilium-high-performance-networking-and-security-for-kubernetes-d6ffcdd14ea4" target="_blank" rel="noopener noreferrer">Cilium: high-performance networking and security for Kubernetes</a> <span class="text-muted">· Jan 2025</span></li>
+                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/@alexanderilves/problem-interactive-rebase-doesnt-work-with-vscode-99a035871203" target="_blank" rel="noopener noreferrer">Interactive rebase doesn't work with VS Code: the fix</a> <span class="text-muted">· Feb 2023</span></li>
+                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/aws-tip/terraform-state-in-aws-s3-bucket-76882203f002" target="_blank" rel="noopener noreferrer">Terraform state in an AWS S3 bucket</a> <span class="text-muted">· Jun 2022</span></li>
+                        <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/aws-tip/kubernetes-networks-4967512d9900" target="_blank" rel="noopener noreferrer">Kubernetes networks</a></li>
                         <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/aws-tip/aws-ec2-ssh-not-working-6cfa2c7654fa" target="_blank" rel="noopener noreferrer">AWS EC2: SSH not working</a></li>
                         <li><i class="fa-li fa-brands fa-medium"></i><a href="https://medium.com/@alexanderilves/streaming-data-with-azure-eventhub-and-azure-stream-analytics-5ae7d55be942" target="_blank" rel="noopener noreferrer">Streaming data with Azure Event Hub and Stream Analytics</a></li>
                         <li><i class="fa-li fa-brands fa-medium"></i><a href="https://alexanderilves.medium.com/on-premise-veeam-backup-to-azure-312875fa9218" target="_blank" rel="noopener noreferrer">On-premise Veeam backup to Azure</a></li>
                     </ul>
+                    <p class="font-ram mt-3 mb-0">
+                        <a href="https://github.com/ailves2009/articles" target="_blank" rel="noopener noreferrer">Full articles with working examples on GitHub <i class="fa-brands fa-github"></i></a>
+                    </p>
                 </section>
                 <!-- #projects -->
 
@@ -356,12 +368,15 @@
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>
                             <a href="https://www.credly.com/badges/b338581c-6682-40b0-b38c-47862117039a" target="_blank" rel="noopener noreferrer">AWS Certified Solutions Architect – Professional</a></li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>AWS Certified Solutions Architect – Associate</li>
+                        <li><i class="fa-li fa-solid fa-trophy text-warning"></i>
+                            <a href="https://www.credly.com/badges/9725bd73-3062-4623-9b07-86aa6b1920d2" target="_blank" rel="noopener noreferrer">Claude Certified Developer – Foundations (Anthropic)</a></li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>Microsoft Certified Systems Engineer (MCSE)</li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>
                             <a href="https://www.credly.com/badges/895a8af6-9f1c-4810-96ad-f13997c27853/linked_in_profile" target="_blank" rel="noopener noreferrer">VMware Certified Professional (VCP)</a></li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>VMware vExpert</li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>Project Management Professional (PMP)</li>
                         <li><i class="fa-li fa-solid fa-trophy text-warning"></i>ITIL Expert in IT Service Management</li>
+                        <li><i class="fa-li fa-solid fa-trophy text-warning"></i>ISO 19011 First- and Second-Party Auditing</li>
                     </ul>
                 </section>
                 <!-- #certifications -->
@@ -409,7 +424,7 @@
                     <div id="contact_us">
                         <div class="row bg-light py-5">
                             <div class="col-sm-4 my-5 text-center">
-                                <p class="font-ram font-size-16 text-black-50">&copy; 2026 Aleksandr Ilves<br>Last updated October 2026</p>
+                                <p class="font-ram font-size-16 text-black-50">&copy; 2026 Aleksandr Ilves<br>Last updated November 2026</p>
                             </div>
                             <div class="col-sm-4 my-4 text-center">
                                 <div class="footer-title">
