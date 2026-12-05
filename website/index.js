@@ -9,9 +9,10 @@
 // which the Content-Security-Policy blocks. The cursor CSS lives in style.css.
 new Typed('#typed', {
     strings: [
-        'Senior DevOps Engineer',
         'Agentic Platform Engineer',
-        'Cloud Architect',
+        'Senior DevOps Engineer',
+        'Cloud Security Architect',
+        'SOC 2 · ISO 27001 · DORA',
         'Kubernetes & EKS Engineer',
         'AWS Solutions Architect – Professional'
     ],

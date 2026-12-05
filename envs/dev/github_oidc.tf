@@ -12,17 +12,15 @@
  */
 
 /**
- * The token's `sub` claim carries the CURRENT owner/name of the repository.
- * The repository is moving from iag2009 to ailves2009 (November 2026), so both
- * are trusted for the move: whichever owner holds it, deploys keep working.
- * Once the move is done, drop "iag2009/aws-cloud-resume-ailves" and apply.
+ * The token's `sub` claim carries the owner/name of the repository. The
+ * repository moved from iag2009 to ailves2009 in December 2026 (recreated, the
+ * old one deleted), so only the new name is trusted.
  */
 variable "github_repositories" {
   description = "GitHub repositories allowed to assume the deployment role, as owner/name"
   type        = list(string)
   default = [
     "ailves2009/aws-cloud-resume-ailves",
-    "iag2009/aws-cloud-resume-ailves",
   ]
 }
 
