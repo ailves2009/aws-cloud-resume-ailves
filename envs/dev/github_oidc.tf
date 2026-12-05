@@ -12,15 +12,19 @@
  */
 
 /**
- * The token's `sub` claim carries the owner/name of the repository. The
- * repository moved from iag2009 to ailves2009 in December 2026 (recreated, the
- * old one deleted), so only the new name is trusted.
+ * The repository moved from iag2009 to ailves2009 in December 2026 (recreated,
+ * the old one deleted). New repositories get an immutable `sub` claim that pins
+ * the numeric owner and repository IDs:
+ *   repo:<owner>@<owner_id>/<name>@<repo_id>:ref:refs/heads/<branch>
+ * A repository deleted and recreated under the same name gets a new ID, so it
+ * cannot reuse this role. Check the format with
+ *   gh api repos/<owner>/<name>/actions/oidc/customization/sub
  */
 variable "github_repositories" {
-  description = "GitHub repositories allowed to assume the deployment role, as owner/name"
+  description = "GitHub repositories allowed to assume the deployment role, as owner@owner_id/name@repo_id"
   type        = list(string)
   default = [
-    "ailves2009/aws-cloud-resume-ailves",
+    "ailves2009@179956794/aws-cloud-resume-ailves@1484884235",
   ]
 }
 
